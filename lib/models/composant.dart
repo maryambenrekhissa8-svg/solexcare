@@ -1,7 +1,11 @@
 /// Types de composants d'une installation photovoltaïque.
-enum TypeComposant { panneau, onduleur, structure, protection, compteur }
+enum TypeComposant {
+  panneau,
+  onduleur,
+  structure,
+  protection,
+  compteur;
 
-extension TypeComposantX on TypeComposant {
   String get libelle => switch (this) {
         TypeComposant.panneau => 'Panneaux solaires',
         TypeComposant.onduleur => 'Onduleur',
@@ -11,7 +15,7 @@ extension TypeComposantX on TypeComposant {
       };
 }
 
-/// Un équipement de l'installation (panneau, onduleur…).
+/// Un équipement de l'installation (panneaux, onduleur…).
 class Composant {
   final String id;
   final TypeComposant type;
@@ -20,7 +24,8 @@ class Composant {
   final int quantite;
   final DateTime finGarantie;
   final String? image; // chemin dans assets/images (optionnel)
-  bool favori; // modifiable par double appui
+  final String? lienFabricant; // site du fabricant (optionnel)
+  bool favori; // modifié par un double appui
 
   Composant({
     required this.id,
@@ -30,8 +35,11 @@ class Composant {
     required this.quantite,
     required this.finGarantie,
     this.image,
+    this.lienFabricant,
     this.favori = false,
   });
 
   bool get sousGarantie => finGarantie.isAfter(DateTime.now());
+
+  String get nomComplet => '$marque $modele';
 }
